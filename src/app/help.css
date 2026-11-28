@@ -1,0 +1,151 @@
+.help-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.help-guide-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e8e1db;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.help-guide-card-sale { grid-column: 1 / -1; }
+
+.help-guide-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.help-guide-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ead9d3;
+  border-radius: 8px;
+  color: #8b2b32;
+  background: #fbf2ef;
+  font-size: 16px;
+}
+
+.help-guide-heading > div { min-width: 0; }
+
+.help-guide-kicker {
+  display: block;
+  margin: 1px 0 4px;
+  color: #9b5a35;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.help-guide-heading h2 {
+  margin: 0;
+  color: #302b29;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.help-guide-heading p {
+  margin: 4px 0 0;
+  color: #776d67;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.help-step-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: help-step;
+}
+
+.help-step-list li {
+  position: relative;
+  min-width: 0;
+  padding: 0 0 14px 36px;
+  border-bottom: 1px solid #f0ebe7;
+  counter-increment: help-step;
+}
+
+.help-step-list li + li { padding-top: 14px; }
+.help-step-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+.help-step-list li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ead9d3;
+  border-radius: 50%;
+  color: #8b2b32;
+  background: #fbf2ef;
+  content: counter(help-step, decimal-leading-zero);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.help-step-list li + li::before { top: 14px; }
+
+.help-step-list b {
+  color: #403633;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.help-step-list p {
+  margin: 3px 0 0;
+  color: #6f6661;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.help-step-list kbd {
+  padding: 1px 5px;
+  border: 1px solid #ddd5ce;
+  border-radius: 4px;
+  color: #564943;
+  background: #faf8f6;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.help-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 16px 0 0;
+  padding: 11px 12px;
+  border: 1px solid #eee5df;
+  border-radius: 8px;
+  color: #6f5b50;
+  background: #faf7f4;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.help-note > i { flex: 0 0 auto; margin-top: 2px; color: #9b5a35; }
+
+@media (max-width: 800px) {
+  .help-guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .help-guide-card-sale { grid-column: auto; }
+}
+
+@media (max-width: 520px) {
+  .help-guide-card { padding: 17px; }
+  .help-guide-heading { gap: 11px; }
+}
